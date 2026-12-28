@@ -296,3 +296,9 @@ body{padding-top:var(--gh-h)}
 
 /* Evita que el estilo general de los select mueva el selector de idioma */
 .gh-lang__select,.gh-lang__select:focus{transform:none}
+
+/* Enlace a la versión española (páginas de /en/) */
+.gh-lang-link{display:inline-flex;align-items:center;gap:8px;color:inherit;font-size:13px;text-decoration:none}
+.gh-lang-link img{width:20px;height:auto;display:block}
+.gh-lang-link:hover{color:var(--gh-teal)}
+@media(max-width:560px){.gh-lang-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

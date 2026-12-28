@@ -400,3 +400,12 @@
 
 /* Fotos reales en los bloques de ortodoncia (antes carteles): rellenan el marco */
 #tp .ortho-feature .lightbox-photo.tp-photo img{object-fit:cover;object-position:50% 30%;background:var(--hp-sand)}
+
+/* Reseñas en páginas de servicio */
+#tp .tp-reviews{padding:clamp(56px,7vw,96px) 0;background:var(--hp-cream)}
+#tp .tp-reviews h2{margin:0 0 32px;font:500 clamp(30px,3vw,42px)/1.15 var(--hp-serif);color:var(--hp-ink);text-transform:none}
+#tp .tp-reviews__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
+#tp .tp-review{margin:0;max-width:760px}
+#tp .tp-review blockquote{margin:0 0 14px}
+#tp .tp-review p{margin:0;font-size:17px;line-height:1.75;color:var(--hp-muted)}
+#tp .tp-review figcaption{font-size:14px;color:var(--hp-muted)}

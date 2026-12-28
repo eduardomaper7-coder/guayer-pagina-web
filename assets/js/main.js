@@ -1,6 +1,11 @@
 // ==========================================================
 // Menú superior (cabecera fija .gh-header), igual en todas las páginas.
 // ==========================================================
+// Las páginas de /en/ e /it/ están escritas en su idioma y no usan Google Traductor.
+const STATIC_PAGE_LANG = ['en', 'it'].includes(document.documentElement.lang)
+  ? document.documentElement.lang
+  : null;
+const pageText = texts => texts[STATIC_PAGE_LANG || 'es'];
 const siteHeaderEl = document.querySelector('.gh-header');
 const menuBurger = document.querySelector('.gh-burger');
 const mainNavigation = document.querySelector('.gh-nav');
@@ -18,6 +23,15 @@ const NAV_PAGE_BY_FILE = {
   'implantes-dentales-poco-hueso.html': 'blog',
   'precio-implantes-dentales-los-cristianos.html': 'blog',
   'contacto.html': 'contact',
+  'precios-dentista-los-cristianos.html': 'prices',
+  'carillas-dentales-los-cristianos.html': 'aesthetic',
+  'urgencias-dentales-los-cristianos.html': 'emergency',
+  'limpieza-dental-los-cristianos.html': 'cleaning',
+  'diente-roto-que-hacer.html': 'blog',
+  'flemon-dental-que-hacer.html': 'blog',
+  'implante-o-puente-dental.html': 'blog',
+  'primera-visita-dentista-ninos.html': 'blog',
+  'muela-del-juicio-extraccion-recuperacion.html': 'blog',
   'radiologia-dental-los-cristianos.html': 'radiology',
   'escaner-intraoral-los-cristianos.html': 'scanner',
   'ortodoncia-los-cristianos.html': 'orthodontics',
@@ -37,7 +51,7 @@ const NAV_PAGE_BY_FILE = {
 const TREATMENT_PAGES = new Set([
   'radiology', 'scanner', 'orthodontics', 'aligners', 'pediatric',
   'periodontal', 'endodontic', 'aesthetic', 'whitening', 'prosthetic',
-  'general', 'bruxism', 'surgery', 'implants'
+  'general', 'bruxism', 'surgery', 'implants', 'emergency', 'cleaning'
 ]);
 
 function navigationFileName() {
@@ -69,7 +83,9 @@ function setMainMenu(open) {
   if (!menuBurger) return;
   document.documentElement.classList.toggle('gh-open', open);
   menuBurger.setAttribute('aria-expanded', String(open));
-  menuBurger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  menuBurger.setAttribute('aria-label', pageText(open
+    ? { es: 'Cerrar menú', en: 'Close menu', it: 'Chiudi il menu' }
+    : { es: 'Abrir menú', en: 'Open menu', it: 'Apri il menu' }));
   if (!open) setTreatmentMenu(false);
 }
 
@@ -157,7 +173,7 @@ document.querySelectorAll('form[data-demo-form]').forEach(form => {
     });
 
     if (button) button.disabled = true;
-    if (status) status.textContent = 'Enviando...';
+    if (status) status.textContent = pageText({ es: 'Enviando...', en: 'Sending...', it: 'Invio in corso...' });
 
     try {
       const response = await fetch(FORM_ENDPOINT, {
@@ -167,10 +183,18 @@ document.querySelectorAll('form[data-demo-form]').forEach(form => {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success === false || result.success === 'false') throw new Error(result.message || 'Error');
-      if (status) status.textContent = '¡Gracias! Hemos recibido tu mensaje y te contactaremos pronto.';
+      if (status) status.textContent = pageText({
+        es: '¡Gracias! Hemos recibido tu mensaje y te contactaremos pronto.',
+        en: 'Thank you! We have received your message and will contact you soon.',
+        it: 'Grazie! Abbiamo ricevuto il tuo messaggio e ti contatteremo presto.'
+      });
       form.reset();
     } catch (error) {
-      if (status) status.textContent = 'No se ha podido enviar. Llámanos al +34 922 79 74 05 o escríbenos a clinicaguayero@gmail.com.';
+      if (status) status.textContent = pageText({
+        es: 'No se ha podido enviar. Llámanos al +34 922 79 74 05 o escríbenos a clinicaguayero@gmail.com.',
+        en: 'Your message could not be sent. Please call +34 922 79 74 05 or email clinicaguayero@gmail.com.',
+        it: 'Non è stato possibile inviare il messaggio. Chiama il +34 922 79 74 05 o scrivi a clinicaguayero@gmail.com.'
+      });
     } finally {
       if (button) button.disabled = false;
     }
@@ -363,6 +387,17 @@ function restoreSpanishVersion() {
 function applyGoogleTranslation(language) {
   const selected = normalizeSelectedLanguage(language);
 
+  // Si la página tiene versión propia en ese idioma, se abre en lugar de traducirla.
+  const ownVersion = selected !== 'es' && document.querySelector(
+    `link[rel="alternate"][hreflang="${selected}"]`
+  );
+  if (ownVersion) {
+    clearGoogleTranslationCookies();
+    localStorage.setItem('guayeroSelectedLanguage', 'es');
+    window.location.href = new URL(ownVersion.href).pathname;
+    return;
+  }
+
   localStorage.setItem('guayeroSelectedLanguage', selected);
   updateLanguageSelect(selected);
   setClassicGoogleBar(selected, true);
@@ -381,8 +416,10 @@ const initialSelectedLanguage =
   localStorage.getItem('guayeroSelectedLanguage') ||
   readTranslatedLanguage();
 
-updateLanguageSelect(initialSelectedLanguage);
-setClassicGoogleBar(initialSelectedLanguage);
+if (!STATIC_PAGE_LANG) {
+  updateLanguageSelect(initialSelectedLanguage);
+  setClassicGoogleBar(initialSelectedLanguage);
+}
 
 window.googleTranslateElementInit = function googleTranslateElementInit() {
   const target = document.getElementById('google_translate_element');
@@ -685,15 +722,33 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
   const banner = document.createElement('div');
   banner.className = 'gc-banner';
   banner.setAttribute('role', 'region');
-  banner.setAttribute('aria-label', 'Aviso de cookies');
-  banner.innerHTML =
+  banner.setAttribute('aria-label', pageText({ es: 'Aviso de cookies', en: 'Cookie notice', it: 'Avviso sui cookie' }));
+  banner.innerHTML = pageText({
+    es:
     '<p>Utilizamos cookies propias y de terceros para mejorar nuestros servicios y tu experiencia de navegación. ' +
     'Puedes aceptar su uso o rechazarlas. ' +
     'Más información en nuestra <a href="politica-de-cookies.html">Política de cookies</a>.</p>' +
     '<div class="gc-actions">' +
     '<button type="button" class="gc-btn" data-choice="rejected">Rechazar</button>' +
     '<button type="button" class="gc-btn gc-btn--accept" data-choice="accepted">Aceptar</button>' +
-    '</div>';
+    '</div>',
+    en:
+    '<p>We use our own and third-party cookies to improve our services and your browsing experience. ' +
+    'You can accept or reject them. ' +
+    'Find out more in our <a href="/politica-de-cookies.html">Cookie policy</a> (in Spanish).</p>' +
+    '<div class="gc-actions">' +
+    '<button type="button" class="gc-btn" data-choice="rejected">Reject</button>' +
+    '<button type="button" class="gc-btn gc-btn--accept" data-choice="accepted">Accept</button>' +
+    '</div>',
+    it:
+    '<p>Utilizziamo cookie propri e di terze parti per migliorare i nostri servizi e la tua esperienza di navigazione. ' +
+    'Puoi accettarli o rifiutarli. ' +
+    'Maggiori informazioni nella nostra <a href="/politica-de-cookies.html">Informativa sui cookie</a> (in spagnolo).</p>' +
+    '<div class="gc-actions">' +
+    '<button type="button" class="gc-btn" data-choice="rejected">Rifiuta</button>' +
+    '<button type="button" class="gc-btn gc-btn--accept" data-choice="accepted">Accetta</button>' +
+    '</div>'
+  });
   banner.addEventListener('click', e => {
     const btn = e.target.closest('[data-choice]');
     if (!btn) return;

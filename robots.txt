@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/images/originales-wordpress/
 
-Sitemap: https://clinicadentalguayero.es/sitemap.xml
+Sitemap: https://www.clinicadentalguayero.es/sitemap.xml

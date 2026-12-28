@@ -139,6 +139,341 @@
       "source": "/escaner-intraoral",
       "destination": "/escaner-intraoral-los-cristianos.html",
       "permanent": true
+    },
+    {
+      "source": "/implantologia-avanzada/",
+      "destination": "/implantes-dentales-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/ortodoncia-invisible/",
+      "destination": "/ortodoncia-invisible-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/odontologia-general/",
+      "destination": "/dentista-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/estetica-dental/",
+      "destination": "/estetica-dental-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/blanqueamiento-dental/",
+      "destination": "/blanqueamiento-dental-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/ortodoncia/",
+      "destination": "/ortodoncia-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/odontopediatria/",
+      "destination": "/dentista-infantil-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/periodoncia/",
+      "destination": "/periodoncia-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/endodoncia/",
+      "destination": "/endodoncia-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/protesis-dentales/",
+      "destination": "/protesis-dentales-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/cirugia-oral/",
+      "destination": "/cirugia-oral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/bruxismo-ferulas-descarga/",
+      "destination": "/bruxismo-ferulas-descarga-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/radiologia/",
+      "destination": "/radiologia-dental-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/escaner-intraoral/",
+      "destination": "/escaner-intraoral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/contacto",
+      "destination": "/contacto.html",
+      "permanent": true
+    },
+    {
+      "source": "/contacto/",
+      "destination": "/contacto.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/la-clinica",
+      "destination": "/la-clinica.html",
+      "permanent": true
+    },
+    {
+      "source": "/la-clinica/",
+      "destination": "/la-clinica.html",
+      "permanent": true
+    },
+    {
+      "source": "/el-equipo",
+      "destination": "/el-equipo.html",
+      "permanent": true
+    },
+    {
+      "source": "/el-equipo/",
+      "destination": "/el-equipo.html",
+      "permanent": true
+    },
+    {
+      "source": "/aviso-legal",
+      "destination": "/aviso-legal.html",
+      "permanent": true
+    },
+    {
+      "source": "/aviso-legal/",
+      "destination": "/aviso-legal.html",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-cookies",
+      "destination": "/politica-de-cookies.html",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-cookies/",
+      "destination": "/politica-de-cookies.html",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-privacidad",
+      "destination": "/politica-de-privacidad.html",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-privacidad/",
+      "destination": "/politica-de-privacidad.html",
+      "permanent": true
+    },
+    {
+      "source": "/clinica",
+      "destination": "/la-clinica.html",
+      "permanent": true
+    },
+    {
+      "source": "/clinica/",
+      "destination": "/la-clinica.html",
+      "permanent": true
+    },
+    {
+      "source": "/clinica-dental-guayero",
+      "destination": "/la-clinica.html",
+      "permanent": true
+    },
+    {
+      "source": "/clinica-dental-guayero/",
+      "destination": "/la-clinica.html",
+      "permanent": true
+    },
+    {
+      "source": "/category/clinica-dental-guayero",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/category/clinica-dental-guayero/",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/bienvenidos",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/bienvenidos/",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/equipo",
+      "destination": "/el-equipo.html",
+      "permanent": true
+    },
+    {
+      "source": "/equipo/",
+      "destination": "/el-equipo.html",
+      "permanent": true
+    },
+    {
+      "source": "/ninos",
+      "destination": "/dentista-infantil-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/ninos/",
+      "destination": "/dentista-infantil-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicios",
+      "destination": "/#tratamientos",
+      "permanent": true
+    },
+    {
+      "source": "/servicios/",
+      "destination": "/#tratamientos",
+      "permanent": true
+    },
+    {
+      "source": "/formulariocontacto",
+      "destination": "/contacto.html",
+      "permanent": true
+    },
+    {
+      "source": "/formulariocontacto/",
+      "destination": "/contacto.html",
+      "permanent": true
+    },
+    {
+      "source": "/slide-page/inicio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/slide-page/inicio/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/author/guayero",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/author/guayero/",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/author/guayeroadmin",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/author/guayeroadmin/",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/author/dig360tal",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/author/dig360tal/",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/clinica.html",
+      "destination": "/la-clinica.html",
+      "permanent": true
+    },
+    {
+      "source": "/equipo.html",
+      "destination": "/el-equipo.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicios.html",
+      "destination": "/#tratamientos",
+      "permanent": true
+    },
+    {
+      "source": "/ni%C3%B1os.html",
+      "destination": "/dentista-infantil-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/orto.html",
+      "destination": "/ortodoncia-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/radio.html",
+      "destination": "/radiologia-dental-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/implanta.html",
+      "destination": "/implantes-dentales-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/idoi.html",
+      "destination": "/implantes-dentales-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/bmo.html",
+      "destination": "/cirugia-oral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/citqo.html",
+      "destination": "/cirugia-oral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/coye.html",
+      "destination": "/cirugia-oral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/coym.html",
+      "destination": "/cirugia-oral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/qya.html",
+      "destination": "/cirugia-oral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/tmi.html",
+      "destination": "/cirugia-oral-los-cristianos.html",
+      "permanent": true
+    },
+    {
+      "source": "/contacto.php",
+      "destination": "/contacto.html",
+      "permanent": true
     }
   ]
 }
